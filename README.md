@@ -18,9 +18,19 @@ cmake -S . -B build
 cmake --build build
 ```
 
-then you can run tests or benchmarking from the build directory:
+then you can run tests from the build directory:
 ```
 cd build
 ctest 
-./benchmark_standalone
+```
+
+You can also run the benchmarking script on your own machine:
+```
+cd build
+./benchmark
+```
+
+To display results, run from root:
+```
+python benchmarks/display/display_results.py
 ```

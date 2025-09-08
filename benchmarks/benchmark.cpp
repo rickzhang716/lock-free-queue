@@ -112,7 +112,7 @@ int main() {
     
     std::string results;
     std::stringstream ss(results);
-    ss << "capacity,num_producers,num_consumers,lockfree,mutex\n";
+    ss << "capacity,num_producers,num_consumers,throughput\n";
 
     for (const auto& config : thread_configs) {
         size_t num_producers = config.first;

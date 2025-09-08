@@ -8,35 +8,39 @@
 
 
 /*
-What is a lock-free queue?
+## What is a lock-free queue?
+
 A lock-free queue is a concurrent data structure 
 that allows multiple threads to push and pop items from the queue 
 without using locks for synchronization.
 
 
-What does sequence number represent?
+## What does sequence number represent?
 
 The sequence number is a monotonically increasing number that has different
 interpretations based on whether the data is "active" (currently in the queue)
-or not. For example, there may be garbage data in the buffer that is not actively part of the queue
+or inactive. For example, there may be garbage data in the buffer that is not actively part of the queue
 (e.g. after initialization, or after an item has been dequeued).
 
-When the data is not active, the sequence number i indicates that the i-th 
-item (0-indexed) to be pushed will be stored in this location. 
+- Inactive Data: sequence number i means that the i-th item 
+  (0-indexed) to be pushed will be stored here.  
 
-When the data is active, the sequence number i indicates that the (i-1)-th
-item (0-indexed) was stored in this location. 
+- Active Data: sequence number i means that the (i-1)-th item 
+  (0-indexed) was stored here.
 
-i is a global count, not a local index within the buffer. For example, if the 
+Note that i is a global count, not a local index within the buffer. For example, if the 
 buffer capacity is 8, we can still have sequence numbers greater than 8 if 
 we interleave some pops between the pushes.
 
-Why do we need capacity >= 2?
+
+## Why do we need capacity >= 2?
+
 In this implementation, we cannot distinguish between full and empty states
 when capacity is 1. This is because both full and empty states will have
-head == tail. Consider after a single push, 
+head == tail. 
+For example, consider the state of a queue of capacity 1 after a single push, 
 head = 0, tail = 1. However, the sequence_number in the 0 index will be 1, which would
-indicate that we can continue pushing onto this lcoation.
+indicate that we can continue pushing onto this location.
 
 */
 template <typename T>
