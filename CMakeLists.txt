@@ -48,9 +48,9 @@ else()
 endif()
 
 
-option(BUILD_BENCHMARKS "Build standalone benchmarks" ON)
+option(BUILD_BENCHMARKS "Build benchmarks" ON)
 
 if (BUILD_BENCHMARKS)
-    add_executable(benchmark_standalone benchmarks/benchmark.cpp)
-    target_link_libraries(benchmark_standalone PRIVATE lock_free_queue)
+    add_executable(benchmark benchmarks/benchmark.cpp)
+    target_link_libraries(benchmark PRIVATE lock_free_queue)
 endif()
